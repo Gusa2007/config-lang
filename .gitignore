@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Сборка и результаты запуска
+build/
+dist/
+*.egg-info/
+*.json
+!examples/*.json
+
+# Редакторы и ОС
+.idea/
+.vscode/
+*.swp
+.DS_Store

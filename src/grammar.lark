@@ -1,0 +1,33 @@
+// Грамматика учебного конфигурационного языка (вариант 3).
+//
+// Текст конфигурации -- последовательность объявлений констант.
+// Значение: число, строка, словарь или константное выражение.
+
+start: declaration*
+
+declaration: NAME ":=" value ";"
+
+?value: NUMBER        -> number
+      | STRING        -> string
+      | dictionary
+      | expression
+
+dictionary: "([" [pair ("," pair)* [","]] "])"
+
+pair: NAME ":" value
+
+expression: "@{" operand+ "}"
+
+?operand: NUMBER      -> number
+        | NAME        -> reference
+        | OPERATOR    -> operator
+        | FUNCTION    -> function
+
+OPERATOR: "+" | "-"
+FUNCTION: "abs"
+NAME: /[a-zA-Z][a-zA-Z0-9]*/
+NUMBER: /[+-]?\d+/
+STRING: /q\([^()]*\)/
+
+%import common.WS
+%ignore WS
