@@ -2,6 +2,9 @@
 
 import io
 import json
+import pathlib
+
+import pytest
 
 import main
 
@@ -54,12 +57,16 @@ def test_error_message_in_stderr(tmp_path, capsys):
     assert "не объявлена" in capsys.readouterr().err
 
 
-def test_examples_convert(tmp_path, capsys):
-    """Все примеры из каталога examples преобразуются."""
-    import pathlib
+EXAMPLES = pathlib.Path(__file__).resolve().parent.parent / "examples"
 
-    folder = pathlib.Path(__file__).resolve().parent.parent
-    for source in sorted((folder / "examples").glob("*.conf")):
-        text = source.read_text(encoding="utf-8")
-        code, _ = run(tmp_path, text, capsys)
-        assert code == main.EXIT_OK, source.name
+
+@pytest.mark.parametrize("source", sorted(EXAMPLES.glob("*.conf")),
+                         ids=lambda path: path.stem)
+def test_example_matches_expected_json(source, tmp_path, capsys):
+    """Каждый пример даёт сохранённый рядом ожидаемый JSON."""
+    text = source.read_text(encoding="utf-8")
+    code, output = run(tmp_path, text, capsys)
+    assert code == main.EXIT_OK
+    expected = source.with_suffix(".json")
+    assert json.loads(output.read_text(encoding="utf-8")) == \
+        json.loads(expected.read_text(encoding="utf-8"))

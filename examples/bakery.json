@@ -1,0 +1,28 @@
+{
+  "shop": "Пекарня на Шипиловской",
+  "openHour": 8,
+  "closeHour": 21,
+  "bakery": {
+    "name": "Пекарня на Шипиловской",
+    "schedule": {
+      "opens": 8,
+      "closes": 21,
+      "hours": 13
+    },
+    "menu": {
+      "bread": {
+        "price": 65,
+        "weight": 400
+      },
+      "croissant": {
+        "price": 120,
+        "weight": 90
+      },
+      "coffee": {
+        "price": 180,
+        "volume": 300
+      }
+    },
+    "discount": 15
+  }
+}

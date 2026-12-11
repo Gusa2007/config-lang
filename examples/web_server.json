@@ -1,0 +1,20 @@
+{
+  "title": "Конфигурация веб-сервера",
+  "port": 8080,
+  "workers": 4,
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "tlsPort": 8443,
+    "workers": 4,
+    "timeouts": {
+      "connect": 5,
+      "read": 30,
+      "write": 30
+    },
+    "logging": {
+      "level": "info",
+      "file": "/var/log/app.log"
+    }
+  }
+}

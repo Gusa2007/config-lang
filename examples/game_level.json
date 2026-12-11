@@ -1,0 +1,25 @@
+{
+  "levelName": "Ледяная пещера",
+  "baseHealth": 100,
+  "difficulty": 3,
+  "level": {
+    "name": "Ледяная пещера",
+    "difficulty": 3,
+    "player": {
+      "health": 100,
+      "armor": 40,
+      "speed": 7
+    },
+    "enemies": {
+      "goblin": {
+        "health": 30,
+        "damage": 5
+      },
+      "troll": {
+        "health": 250,
+        "damage": 10
+      }
+    },
+    "temperature": 15
+  }
+}
